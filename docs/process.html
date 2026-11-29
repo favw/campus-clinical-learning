@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ClinicaTrace · Process</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #FAFAFA; }
+  svg { display: block; width: 100vw; height: 100vh; }
+  text { font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif; fill: #111; }
+  .k { font-size: 18px; letter-spacing: .16em; fill: #888; font-weight: 600; }
+  .h { font-size: 60px; font-weight: 700; letter-spacing: -.02em; }
+  .t { font-size: 26px; font-weight: 600; }
+  .s { font-size: 17px; fill: #777; font-family: ui-monospace, Menlo, monospace; }
+  .lane { font-size: 15px; letter-spacing: .14em; font-weight: 700; }
+  .foot { font-size: 18px; fill: #888; }
+  rect.box { fill: #fff; stroke: #E4E4E7; stroke-width: 1.5; }
+  path.ln { fill: none; stroke: #BDBDC4; stroke-width: 2; marker-end: url(#a); }
+</style>
+</head>
+<body>
+<!-- One 16:9 slide; the SVG scales to any window -->
+<svg viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid meet">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0 0L10 5L0 10z" fill="#BDBDC4"/>
+    </marker>
+  </defs>
+
+  <text class="h" x="120" y="205">How the patient speaks and is rendered</text>
+
+  <!-- 1. Student -->
+  <rect class="box" x="120" y="510" width="300" height="160" rx="18"/>
+  <text class="t" x="150" y="568">Student speaks</text>
+  <text class="s" x="150" y="604">Web Speech API</text>
+  <text class="s" x="150" y="630">voice → text, in browser</text>
+
+  <!-- 2. Patient model -->
+  <rect class="box" x="500" y="510" width="340" height="160" rx="18"/>
+  <text class="t" x="530" y="568">Patient model</text>
+  <text class="s" x="530" y="604">FastAPI · gpt-4.1-mini</text>
+  <text class="s" x="530" y="630">case JSON → text + emotion</text>
+
+  <path class="ln" d="M420 590H496"/>
+  <path class="ln" d="M840 590H890V390H946"/>
+  <path class="ln" d="M890 590V790H946"/>
+
+  <!-- Realistic lane: Simli -->
+  <text class="lane" x="950" y="296" fill="#0E9F8E" style="fill:#0E9F8E">REALISTIC MODE · SIMLI</text>
+  <rect class="box" x="950" y="320" width="260" height="140" rx="18"/>
+  <text class="t" x="976" y="374">OpenAI TTS</text>
+  <text class="s" x="976" y="408">gpt-4o-mini-tts</text>
+  <text class="s" x="976" y="432">emotion → tone</text>
+
+  <rect class="box" x="1250" y="320" width="260" height="140" rx="18"/>
+  <text class="t" x="1276" y="374">Resample</text>
+  <text class="s" x="1276" y="408">PCM16 24 → 16 kHz</text>
+  <text class="s" x="1276" y="432">streamed, 6 KB chunks</text>
+
+  <rect class="box" x="1550" y="320" width="250" height="140" rx="18" style="stroke:#0E9F8E"/>
+  <text class="t" x="1576" y="374">Simli</text>
+  <text class="s" x="1576" y="408">WebRTC session</text>
+  <text class="s" x="1576" y="432">lip-synced video</text>
+
+  <path class="ln" d="M1210 390H1246"/>
+  <path class="ln" d="M1510 390H1546"/>
+
+  <!-- Wave lane: canvas orb -->
+  <text class="lane" x="950" y="716" style="fill:#1E3FD8">WAVE MODE · DEFAULT</text>
+  <rect class="box" x="950" y="740" width="260" height="140" rx="18"/>
+  <text class="t" x="976" y="794">speechSynthesis</text>
+  <text class="s" x="976" y="828">in browser, free</text>
+  <text class="s" x="976" y="852">rate, pitch by age</text>
+
+  <rect class="box" x="1250" y="740" width="260" height="140" rx="18"/>
+  <text class="t" x="1276" y="794">Word boundaries</text>
+  <text class="s" x="1276" y="828">onboundary events</text>
+  <text class="s" x="1276" y="852">→ voice level 0–1</text>
+
+  <rect class="box" x="1550" y="740" width="250" height="140" rx="18" style="stroke:#1E3FD8"/>
+  <text class="t" x="1576" y="794">Canvas orb</text>
+  <text class="s" x="1576" y="828">colour = emotion</text>
+  <text class="s" x="1576" y="852">waves = voice</text>
+
+  <path class="ln" d="M1210 810H1246"/>
+  <path class="ln" d="M1510 810H1546"/>
+
+  <text class="foot" x="120" y="990">API keys stay server-side · hidden diagnosis never reaches the browser · Stop / Esc interrupts both paths</text>
+</svg>
+</body>
+</html>

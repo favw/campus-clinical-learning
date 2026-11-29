@@ -1,0 +1,62 @@
+@import "tailwindcss";
+
+
+/* ---------- Design tokens ----------
+   Light mode only. Components use only these tokens. */
+:root {
+  --bg: #F8F9FC;
+  --card: #FFFFFF;
+  --text: #172033;
+  --text-2: #5B6478;
+  --primary: #1E3FD8;
+  --on-primary: #FFFFFF;
+  --accent: #14B8A6;      /* progress, highlights: shapes & icons only */
+  --correct: #15803D;
+  --correct-bg: #ECF8F0;
+  --wrong: #DC2626;
+  --wrong-bg: #FDEEEE;
+  --line: #E7E9F1;
+  --line-strong: #D3D7E4;
+}
+
+@theme inline {
+  --color-workspace: var(--bg);
+  --color-surface: var(--card);
+  --color-ink: var(--text);
+  --color-muted: var(--text-2);
+  --color-action: var(--primary);
+  --color-on-action: var(--on-primary);
+  --color-accent: var(--accent);
+  --color-covered: var(--correct);
+  --color-covered-bg: var(--correct-bg);
+  --color-error: var(--wrong);
+  --color-error-bg: var(--wrong-bg);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+@layer base {
+  html { color-scheme: light; }
+  body { @apply bg-workspace font-sans text-ink antialiased; }
+  h1, h2, h3, button, .font-display { font-family: var(--font-display); }
+  h1, h2, h3 { font-weight: 700; letter-spacing: -0.01em; }
+  button { font-weight: 600; }
+}
+
+@keyframes pulse-ring {
+  0% { transform: scale(1); opacity: 0.55; }
+  100% { transform: scale(1.5); opacity: 0; }
+}
+.animate-pulse-ring { animation: pulse-ring 1.4s ease-out infinite; }
+@media (prefers-reduced-motion: reduce) { .animate-pulse-ring { animation: none; } }
+
+/* Avatar speaking indicator */
+@keyframes speak-bar { 0%, 100% { transform: scaleY(0.35); } 50% { transform: scaleY(1); } }
+.speak-bar { transform-origin: bottom; animation: speak-bar 0.7s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .speak-bar { animation: none; } }
+
+/* Case creator: drafting progress (slows down toward the end, never quite finishes on its own) */
+@keyframes draft-bar { from { width: 4%; } to { width: 92%; } }
+.draft-bar { animation: draft-bar 12s cubic-bezier(0.15, 0.6, 0.3, 1) forwards; }

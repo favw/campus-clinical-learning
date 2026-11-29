@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ClinicaTrace · Architecture</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #FAFAFA; }
+  svg { display: block; width: 100vw; height: 100vh; }
+  text { font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif; fill: #111; }
+  .k { font-size: 15px; letter-spacing: .16em; fill: #888; font-weight: 600; }
+  .h { font-size: 44px; font-weight: 700; letter-spacing: -.02em; }
+  .z { font-size: 12px; letter-spacing: .14em; font-weight: 700; fill: #888; }
+  .t { font-size: 19px; font-weight: 600; }
+  .l { font-size: 13px; fill: #888; font-family: ui-monospace, Menlo, monospace; }
+  rect.zone { fill: none; stroke: #D4D4D8; stroke-width: 1.5; stroke-dasharray: 6 6; }
+  rect.box { fill: #fff; stroke: #E4E4E7; stroke-width: 1.5; }
+  path.ln { fill: none; stroke: #BDBDC4; stroke-width: 1.5; marker-end: url(#a); }
+  path.bi { fill: none; stroke: #BDBDC4; stroke-width: 1.5; marker-start: url(#b); marker-end: url(#a); }
+  path.rtc { fill: none; stroke: #0E9F8E; stroke-width: 1.5; stroke-dasharray: 6 5; marker-start: url(#bt); marker-end: url(#at); }
+  path.live { fill: none; stroke: #1E3FD8; stroke-width: 1.5; stroke-dasharray: 6 5; marker-start: url(#bb); marker-end: url(#ab); }
+</style>
+</head>
+<body>
+<!-- One 16:9 slide; the SVG scales to any window -->
+<svg viewBox="320 190 1280 720" preserveAspectRatio="xMidYMid meet">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#BDBDC4"/></marker>
+    <marker id="b" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10 0L0 5L10 10z" fill="#BDBDC4"/></marker>
+    <marker id="at" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0E9F8E"/></marker>
+    <marker id="bt" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10 0L0 5L10 10z" fill="#0E9F8E"/></marker>
+    <marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1E3FD8"/></marker>
+    <marker id="bb" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10 0L0 5L10 10z" fill="#1E3FD8"/></marker>
+  </defs>
+
+  <g transform="translate(0 -50)">
+    <text class="h" x="390" y="385">System architecture</text>
+
+    <!-- Browser -->
+    <rect class="zone" x="390" y="480" width="300" height="320" rx="16"/>
+    <text class="z" x="410" y="508">BROWSER · REACT</text>
+    <rect class="box" x="410" y="560" width="260" height="56" rx="12"/>
+    <text class="t" x="428" y="595">Practice UI</text>
+    <rect class="box" x="410" y="724" width="260" height="56" rx="12"/>
+    <text class="t" x="428" y="759">Conversation state</text>
+
+    <!-- Server -->
+    <rect class="zone" x="810" y="480" width="300" height="320" rx="16" style="stroke:#0E9F8E"/>
+    <text class="z" x="830" y="508" style="fill:#0E9F8E">SERVER · API KEYS</text>
+    <rect class="box" x="830" y="560" width="260" height="56" rx="12"/>
+    <text class="t" x="848" y="595">FastAPI</text>
+    <rect class="box" x="830" y="724" width="260" height="56" rx="12"/>
+    <text class="t" x="848" y="759">Media proxy</text>
+
+    <!-- External -->
+    <rect class="zone" x="1230" y="480" width="300" height="320" rx="16"/>
+    <text class="z" x="1250" y="508">OPENAI · SIMLI</text>
+    <rect class="box" x="1250" y="526" width="260" height="56" rx="12" style="stroke:#1E3FD8"/>
+    <text class="t" x="1268" y="561">gpt-live-1</text>
+    <rect class="box" x="1250" y="594" width="260" height="56" rx="12"/>
+    <text class="t" x="1268" y="629">gpt-4.1-mini</text>
+    <rect class="box" x="1250" y="662" width="260" height="56" rx="12"/>
+    <text class="t" x="1268" y="697">gpt-4o-mini-tts</text>
+    <rect class="box" x="1250" y="730" width="260" height="56" rx="12" style="stroke:#0E9F8E"/>
+    <text class="t" x="1268" y="765">Simli</text>
+
+    <!-- Connections -->
+    <path class="bi" d="M674 588H826"/>
+    <text class="l" x="750" y="578" text-anchor="middle">JSON</text>
+    <path class="bi" d="M674 752H826"/>
+    <text class="l" x="750" y="742" text-anchor="middle">/api/*</text>
+    <path class="ln" d="M1090 588H1170V554H1246"/>
+    <path class="ln" d="M1170 588V622H1246"/>
+    <path class="ln" d="M1090 752H1190V690H1246"/>
+    <path class="ln" d="M1190 752V758H1246"/>
+
+    <path class="live" d="M540 476V452H1460V522"/>
+    <text class="l" x="960" y="442" text-anchor="middle" style="fill:#1E3FD8">WebRTC audio</text>
+    <path class="rtc" d="M540 804V828H1380V790"/>
+    <text class="l" x="960" y="850" text-anchor="middle" style="fill:#0E9F8E">WebRTC video</text>
+  </g>
+</svg>
+</body>
+</html>
